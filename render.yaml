@@ -1,0 +1,29 @@
+# Render Blueprint — deploy this folder as a Web Service in one click.
+# In Render: New + → Web Service → build from GitHub, or
+# New + → Blueprint → point at the repo containing this file.
+# Secrets are NOT in here — Render will prompt for them (sync: false).
+services:
+  - type: web
+    name: bjorn-auto-trader
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python webhook_trader.py
+    healthCheckPath: /health
+    envVars:
+      - key: DRY_RUN
+        value: "true"
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: TRADOVATE_USER
+        sync: false
+      - key: TRADOVATE_PASSWORD
+        sync: false
+      - key: TRADOVATE_CID
+        sync: false
+      - key: TRADOVATE_SEC
+        sync: false
+      - key: TRADOVATE_ACCOUNT_ID
+        sync: false
+      - key: TRADOVATE_ACCOUNT_SPEC
+        sync: false

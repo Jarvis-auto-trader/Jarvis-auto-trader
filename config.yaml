@@ -1,0 +1,18 @@
+# Bjorn Auto Trader — settings you can change
+# Edit this file, restart the server. No code changes needed.
+
+# SAFETY — do not change these to live. This trader is DEMO ONLY.
+dry_run: true          # true = log only, place NOTHING. false = place paper orders on Tradovate DEMO
+max_trades_per_day: 2
+contracts: 1
+trade_window_start: "09:45"   # America/New_York
+trade_window_end: "12:00"
+
+# Tradovate contract symbols — CHECK the front-month in Tradovate before you go live-paper.
+# ES front month in Dec 2026 is usually ESH6 (Mar 2026), NQ is NQH6.
+# Update these every roll (Mar / Jun / Sep / Dec).
+symbols:
+  ES:
+    tradovate_symbol: "ESH6"
+  NQ:
+    tradovate_symbol: "NQH6"
